@@ -72,6 +72,10 @@ export default function App() {
   const benchmark = useMemo(() => tests.map(t => ({ id: t.id, name: t.name, scoreA: score(a.replaceAll("{{topic}}", t.input)).score, scoreB: score(b.replaceAll("{{topic}}", t.input)).score })), [tests, a, b]);
   const meanA = benchmark.length ? benchmark.reduce((s, t) => s + t.scoreA, 0) / benchmark.length : 0;
   const meanB = benchmark.length ? benchmark.reduce((s, t) => s + t.scoreB, 0) / benchmark.length : 0;
+  const stdA = benchmark.length ? Math.sqrt(benchmark.reduce((s,t)=>s+(t.scoreA-meanA)**2,0)/benchmark.length) : 0;
+  const stdB = benchmark.length ? Math.sqrt(benchmark.reduce((s,t)=>s+(t.scoreB-meanB)**2,0)/benchmark.length) : 0;
+  const benchmarkWins = { a: benchmark.filter(t=>t.scoreA>t.scoreB).length, b: benchmark.filter(t=>t.scoreB>t.scoreA).length, ties: benchmark.filter(t=>t.scoreA===t.scoreB).length };
+  const benchmarkSummary = { cases: benchmark.length, meanA: meanA, meanB: meanB, standardDeviationA: stdA, standardDeviationB: stdB, wins: benchmarkWins, meanDifferenceAminusB: meanA-meanB };
   const winner = sa.score === sb.score ? "Tie" : sa.score > sb.score ? "Prompt A" : "Prompt B";
   const criteria = requiredCriteria.split(",").map(v => v.trim().toLowerCase()).filter(Boolean);
   const evaluateOutput = (output: string) => {
@@ -84,7 +88,7 @@ export default function App() {
   const outputMetricsB = evaluateOutput(outputB);
 
   function save() {
-    setHistory(h => [...h, JSON.stringify({ at: new Date().toISOString(), topic, promptA: a, promptB: b, scoreA: sa.score, scoreB: sb.score })]);
+    setHistory(h => [...h, JSON.stringify({ at: new Date().toISOString(), topic, promptA: a, promptB: b, scoreA: sa.score, scoreB: sb.score, benchmarkSummary, benchmark })]);
   }
   function copy(value: string) {
     void navigator.clipboard?.writeText(value);
@@ -95,7 +99,7 @@ export default function App() {
     setActive(id);
   }
   function exportData() {
-    const blob = new Blob([JSON.stringify({ topic, prompts: { A: a, B: b }, evaluation: { A: sa, B: sb, winner }, outputEvaluation: { criteria, outputA: outputMetricsA, outputB: outputMetricsB }, tests, history, refinedPrompt, guardrailOutput }, null, 2)], { type: "application/json" });
+    const blob = new Blob([JSON.stringify({ topic, prompts: { A: a, B: b }, evaluation: { A: sa, B: sb, winner, benchmarkSummary, benchmark }, outputEvaluation: { criteria, outputA: outputMetricsA, outputB: outputMetricsB }, tests, history, refinedPrompt, guardrailOutput }, null, 2)], { type: "application/json" });
     const u = URL.createObjectURL(blob);
     const el = document.createElement("a");
     el.href = u;
@@ -200,7 +204,7 @@ export default function App() {
             </article>)}
           </div>
           <div className="result"><div><small>CHECKLIST RESULT</small><b>{winner === "Tie" ? "Both prompts scored equally" : winner + " scores higher"}</b><p>A: {sa.score}/100 · B: {sb.score}/100. This is a structural heuristic, not a measure of model answer quality.</p></div><button onClick={save}><Check /> Save comparison ({history.length})</button></div>
-          <div className="result"><div><small>TEST-SET BENCHMARK</small><b>{benchmark.length} topics evaluated</b><p>Mean structural score: A {meanA.toFixed(1)}/100 · B {meanB.toFixed(1)}/100. This remains a rule-based metric.</p>{benchmark.map(t => <small key={t.id}>{t.name}: A {t.scoreA} · B {t.scoreB}</small>)}</div></div>
+          <div className="result"><div><small>TEST-SET BENCHMARK</small><b>{benchmark.length} topics evaluated</b><p>Mean structural score: A {meanA.toFixed(1)}/100 (σ {stdA.toFixed(1)}) · B {meanB.toFixed(1)}/100 (σ {stdB.toFixed(1)}). Topic wins: A {benchmarkWins.a} · B {benchmarkWins.b} · Ties {benchmarkWins.ties}. This remains a rule-based metric, not a test of generated answer quality.</p>{benchmark.map(t => <small key={t.id}>{t.name}: A {t.scoreA} · B {t.scoreB}</small>)}</div></div>
           <div className="tests"><div className="testHead"><div><b>Test cases</b><small>Try the same prompt pair with different inputs</small></div><button onClick={addTest}><Plus /> Add test</button></div>{tests.map(t => <div className={"testRow " + (active === t.id ? "selected" : "")} key={t.id}><button className="testPick" onClick={() => { setActive(t.id); setTopic(t.input); }}><span>{t.name}</span><small>{t.input}</small></button><button className="delete" aria-label="Delete test" onClick={() => setTests(v => v.filter(x => x.id !== t.id))}><Trash2 /></button></div>)}</div>
           <div className="tests"><div className="testHead"><div><b>Real output evaluation</b><small>Paste the actual answers generated externally for each prompt.</small></div></div><div className="topic innerTopic"><label>REQUIRED CRITERIA (COMMA-SEPARATED)</label><input value={requiredCriteria} onChange={e => setRequiredCriteria(e.target.value)} placeholder="definition, example, key takeaways" /><small>Checks phrase presence only; it does not judge correctness or meaning.</small></div>
             <div className="arena">{[{ name: "Output A", value: outputA, set: setOutputA, metrics: outputMetricsA, violet: false }, { name: "Output B", value: outputB, set: setOutputB, metrics: outputMetricsB, violet: true }].map(item => <article className="promptCard" key={item.name}><div className="cardHead"><b>{item.name}</b><small>{item.metrics.words} words</small></div><textarea value={item.value} onChange={e => item.set(e.target.value)} placeholder="Paste the model's response here..." /><div className="score"><div><small>CRITERIA COVERAGE</small><strong>{item.metrics.coverage.toFixed(0)}<small>%</small></strong></div><div className={item.violet ? "meter violetMeter" : "meter"}><i style={{ width: item.metrics.coverage + "%" }} /></div></div><small className="wordCount">Matched: {item.metrics.matched.join(", ") || "None"} · Missing: {item.metrics.missing.join(", ") || "None"}</small></article>)}</div>
