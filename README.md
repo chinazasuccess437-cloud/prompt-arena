@@ -31,5 +31,3 @@ Prompt scores are structural heuristics. Output criteria coverage checks phrase 
 ## Development
 `npm install` · `npm run dev` · `npm run build`
 
-## Knowledge base
-The modular technical reference is maintained in [`docs/kb/`](docs/kb/README.md). Start with [`docs/kb/00-index.md`](docs/kb/00-index.md).

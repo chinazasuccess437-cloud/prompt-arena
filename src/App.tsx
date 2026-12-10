@@ -1,4 +1,3 @@
-import KnowledgePanel from "./KnowledgePanel";
 import InstallPrompt from "./InstallPrompt";
 import { useMemo, useState } from "react";
 import { Swords, Copy, Plus, Trash2, Download, Check, WandSparkles, ShieldCheck, FileText } from "lucide-react";
@@ -241,7 +240,5 @@ export default function App() {
         </>}
         <footer>Prompt Arena · Prompt comparison, structured refinement and guardrail design.</footer>
       </section>
-    </main>
-    <KnowledgePanel />
-  </div>;
+    </main></div>;
 }
