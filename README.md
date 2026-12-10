@@ -7,7 +7,8 @@ A browser-based prompt engineering workspace for comparing prompts, refining rou
 ### Prompt comparison
 - Compares two editable prompts using the same topic input.
 - Scores role clarity, task specificity, audience, output structure, constraints and context/example signals.
-- Benchmarks both prompts across saved test topics.
+- Benchmarks both prompts across saved test topics, reporting mean score, population standard deviation, per-topic wins/ties and the mean score difference.
+- Exports per-topic benchmark results and aggregate stability statistics with each evaluation report.
 - Accepts pasted model responses and checks phrase coverage against user-defined criteria.
 
 ### Prompt refiner
@@ -26,7 +27,7 @@ A browser-based prompt engineering workspace for comparing prompts, refining rou
 Prompt Arena includes a web app manifest, custom SVG app icon, service worker, offline app-shell fallback and an install prompt for supported browsers. Serve the production build over HTTPS (or localhost during development). In Chrome, open the hosted site and choose **Install app** from the page prompt or Chrome menu. The first visit requires a network connection; previously cached app files may remain available offline. External font and other uncached network resources may not be available offline.
 
 ## Evaluation limits
-Prompt scores are structural heuristics. Output criteria coverage checks phrase presence only; it does not establish factual accuracy, reasoning quality or semantic satisfaction. Prompt refinement and guardrail drafting use local templates and do not call an external AI model.
+Prompt scores are structural heuristics. Benchmark means and standard deviations describe the stability of those same rule-based scores across the selected topics; they are not measurements of model output quality or statistical significance. Output criteria coverage checks phrase presence only; it does not establish factual accuracy, reasoning quality or semantic satisfaction. Prompt refinement and guardrail drafting use local templates and do not call an external AI model.
 
 ## Development
 `npm install` · `npm run dev` · `npm run build`
