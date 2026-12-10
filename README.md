@@ -1,23 +1,32 @@
 # Prompt Arena
 
-A browser-based prompt-engineering evaluation workspace. It compares prompt structure and lets users inspect real model outputs against explicit criteria.
+A browser-based prompt engineering workspace for comparing prompts, refining rough instructions, and drafting AI application guardrail specifications.
 
-## Prompt analysis
+## Workspaces
+
+### Prompt comparison
 - Compares two editable prompts using the same topic input.
 - Scores role clarity, task specificity, audience, output structure, constraints and context/example signals.
-- Reports word count, sentence count and directive-term count, with transparent length and directive-density penalties.
-- Benchmarks both prompts across saved test topics and reports mean structural scores.
+- Benchmarks both prompts across saved test topics.
+- Accepts pasted model responses and checks phrase coverage against user-defined criteria.
 
-## Generated-output checks
-- Accepts pasted responses generated externally for Prompt A and Prompt B.
-- Measures word and sentence counts and phrase coverage against user-defined required criteria.
-- Shows matched and missing criteria and includes the results in JSON exports.
+### Prompt refiner
+- Accepts rough prompts for coding, video, image, writing, audio and general AI workflows.
+- Adds structured role/tool context, task goal, audience, output requirements, constraints and quality checks.
+- Produces an editable prompt that can be copied into the user's chosen AI tool.
+- Uses a deterministic template; it does not call an LLM or guarantee that the target model will follow the refined prompt.
+
+### Guardrail architect
+- Collects application purpose, AI role, allowed and prohibited behaviour, data rules, uncertainty handling and human escalation.
+- Generates an editable Markdown guardrail specification.
+- Includes instruction-hierarchy, prompt-injection, privacy, authorization, output-validation and verification checklist sections.
+- The generated document is a design aid, not an enforcement mechanism. Critical controls must be implemented and tested in trusted application/backend code.
 
 ## Evaluation limits
-The prompt score is a structural heuristic. Output criteria coverage checks phrase presence only; it does not establish factual accuracy, reasoning quality, relevance or semantic satisfaction. The application does not call an LLM or run prompts. Model-based judging should only be added with a documented rubric, benchmark set, human review and clear model/version provenance.
+Prompt scores are structural heuristics. Output criteria coverage checks phrase presence only; it does not establish factual accuracy, reasoning quality or semantic satisfaction. Prompt refinement and guardrail drafting use local templates and do not call an external AI model.
 
 ## Development
-`npm install` · `npm run dev` · `npm run build`
+\`npm install\` · \`npm run dev\` · \`npm run build\`
 
 ## Knowledge base
-The modular technical reference is maintained in [`docs/kb/`](docs/kb/README.md). Start with [`docs/kb/00-index.md`](docs/kb/00-index.md).
+The modular technical reference is maintained in [\`docs/kb/\`](docs/kb/README.md). Start with [\`docs/kb/00-index.md\`](docs/kb/00-index.md).
