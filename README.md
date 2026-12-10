@@ -15,3 +15,6 @@ The score is a structural heuristic. It does not call an AI model, run prompts, 
 
 ## Development
 `npm install` · `npm run dev` · `npm run build`
+
+## Knowledge base
+The modular technical reference is maintained in [`docs/kb/`](docs/kb/README.md). Start with the index at [`docs/kb/00-index.md`](docs/kb/00-index.md).
