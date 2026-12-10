@@ -1,4 +1,5 @@
 import KnowledgePanel from "./KnowledgePanel";
+import InstallPrompt from "./InstallPrompt";
 import { useMemo, useState } from "react";
 import { Swords, Copy, Plus, Trash2, Download, Check, WandSparkles, ShieldCheck, FileText } from "lucide-react";
 
@@ -184,7 +185,7 @@ export default function App() {
       <div className="sideFoot"><Check /> Browser-based workspace</div>
     </aside>
     <main>
-      <header>Workspace / {workspace === "compare" ? "Prompt comparison" : workspace === "refine" ? "Prompt refiner" : "Guardrail architect"} <span>● Ready</span></header>
+      <header>Workspace / {workspace === "compare" ? "Prompt comparison" : workspace === "refine" ? "Prompt refiner" : "Guardrail architect"} <span className="header-ready">● READY</span><InstallPrompt /></header>
       <section>
         <div className="intro"><div><small>PROMPT ENGINEERING WORKSPACE</small><h1>{workspace === "compare" ? "Put your prompts to the test." : workspace === "refine" ? "Turn rough prompts into clear instructions." : "Design guardrails for your AI app."}</h1><p>{workspace === "compare" ? "Compare structure, clarity and instructions with a transparent scoring rubric." : workspace === "refine" ? "Add context, constraints and output requirements, then edit or copy the refined draft." : "Draft application rules, boundaries and a verification checklist."}</p></div><button className="export" onClick={exportData}><Download /> Export report</button></div>
 

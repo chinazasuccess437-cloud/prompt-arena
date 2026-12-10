@@ -1,0 +1,17 @@
+{
+  "id": "/",
+  "name": "Prompt Arena",
+  "short_name": "Prompt Arena",
+  "description": "Prompt engineering, prompt refinement and AI guardrail design workspace.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#070d19",
+  "theme_color": "#071426",
+  "icons": [
+    { "src": "/icons/prompt-arena.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ],
+  "categories": ["productivity", "developer", "utilities"]
+}

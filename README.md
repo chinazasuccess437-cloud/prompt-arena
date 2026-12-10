@@ -1,6 +1,6 @@
 # Prompt Arena
 
-A browser-based prompt engineering workspace for comparing prompts, refining rough instructions, and drafting AI application guardrail specifications.
+A browser-based prompt engineering workspace for comparing prompts, refining rough instructions, and drafting AI application guardrail specifications. Prompt Arena is installable on supported browsers as a Progressive Web App (PWA).
 
 ## Workspaces
 
@@ -22,11 +22,14 @@ A browser-based prompt engineering workspace for comparing prompts, refining rou
 - Includes instruction-hierarchy, prompt-injection, privacy, authorization, output-validation and verification checklist sections.
 - The generated document is a design aid, not an enforcement mechanism. Critical controls must be implemented and tested in trusted application/backend code.
 
+## Install as an app
+Prompt Arena includes a web app manifest, custom SVG app icon, service worker, offline app-shell fallback and an install prompt for supported browsers. Serve the production build over HTTPS (or localhost during development). In Chrome, open the hosted site and choose **Install app** from the page prompt or Chrome menu. The first visit requires a network connection; previously cached app files may remain available offline. External font and other uncached network resources may not be available offline.
+
 ## Evaluation limits
 Prompt scores are structural heuristics. Output criteria coverage checks phrase presence only; it does not establish factual accuracy, reasoning quality or semantic satisfaction. Prompt refinement and guardrail drafting use local templates and do not call an external AI model.
 
 ## Development
-\`npm install\` · \`npm run dev\` · \`npm run build\`
+`npm install` · `npm run dev` · `npm run build`
 
 ## Knowledge base
-The modular technical reference is maintained in [\`docs/kb/\`](docs/kb/README.md). Start with [\`docs/kb/00-index.md\`](docs/kb/00-index.md).
+The modular technical reference is maintained in [`docs/kb/`](docs/kb/README.md). Start with [`docs/kb/00-index.md`](docs/kb/00-index.md).

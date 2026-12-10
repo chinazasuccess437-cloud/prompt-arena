@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#071426"/><stop offset="1" stop-color="#10102a"/></linearGradient>
+ <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e8fbff"/><stop offset=".24" stop-color="#47d9ff"/><stop offset=".62" stop-color="#0879d8"/><stop offset="1" stop-color="#9b75ff"/></linearGradient>
+ <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="512" height="512" rx="112" fill="url(#bg)"/>
+<g fill="none" stroke="#138bdc" stroke-width="5" opacity=".8">
+ <path d="M55 145h48l35 35v44M457 365h-48l-35-35v-44M85 85v55h40l25 25M427 427v-55h-40l-25-25"/>
+ <circle cx="55" cy="145" r="9"/><circle cx="457" cy="365" r="9"/><circle cx="85" cy="85" r="9"/><circle cx="427" cy="427" r="9"/>
+</g>
+<g filter="url(#glow)" stroke="url(#metal)" stroke-width="15" stroke-linejoin="round">
+ <path d="M195 145H300c58 0 94 33 94 82 0 34-18 58-47 70 34 10 53 34 53 70 0 50-38 83-100 83H195V145Z" fill="#0c2c52" fill-opacity=".65"/>
+ <path d="M195 145v305M195 145h105c58 0 94 33 94 82 0 49-36 82-94 82H195" fill="none"/>
+ <path d="M195 309h105c62 0 100 33 100 82s-38 59-100 59H195" fill="none"/>
+ <path d="M138 190 76 256l62 66M374 190l62 66-62 66" fill="none" stroke-width="13"/>
+</g>
+<g fill="none" stroke="#63e7ff" stroke-width="5" stroke-linecap="round" filter="url(#glow)">
+ <path d="M256 78v48l-25 25M300 78v36l-22 22M344 95v38l-22 22M256 434v-35l-23-23M300 454v-42l-22-22M344 437v-40l-22-22"/>
+</g>
+<g fill="#d9faff" stroke="#38cfff" stroke-width="5"><circle cx="256" cy="78" r="9"/><circle cx="300" cy="78" r="9"/><circle cx="344" cy="95" r="9"/><circle cx="256" cy="434" r="9"/><circle cx="300" cy="454" r="9"/><circle cx="344" cy="437" r="9"/></g>
+</svg>
